@@ -29,6 +29,7 @@ public class PersonServiceImpl implements PersonService {
 			System.out.println("Enter Adhar Number :");
 			adhar.setAdharNo(sc.nextLong());
 			p.setAdhar(adhar);
+			
 
 			s.save(p);
 			s.beginTransaction().commit();
@@ -126,7 +127,7 @@ public class PersonServiceImpl implements PersonService {
 		System.out.println("Enter pId u need to delete Details :");
 		int id = sc.nextInt();
 		Person person = s.get(Person.class, id);
-		Adhar adhar = s.get(Adhar.class, id);
+		Adhar adhar = person.getAdhar();
 		if (person != null && person.getPid() == id) {
 			person.setAdhar(null);
 			s.delete(adhar);
@@ -136,5 +137,8 @@ public class PersonServiceImpl implements PersonService {
 		}
 
 	}
+
+
+	
 
 }
